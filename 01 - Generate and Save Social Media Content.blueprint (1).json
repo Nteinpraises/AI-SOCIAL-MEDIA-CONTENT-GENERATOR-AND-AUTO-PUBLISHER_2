@@ -1,0 +1,1868 @@
+{
+    "name": "01 | Generate and Save Social Media Content",
+    "flow": [
+        {
+            "id": 2,
+            "module": "google-sheets:watchRows",
+            "version": 2,
+            "parameters": {
+                "from": "drive",
+                "mode": "select",
+                "limit": 1,
+                "sheetId": "AI Social Media Content System",
+                "__IMTCONN__": 9084955,
+                "spreadsheetId": "/1ovm_58SRysqqoZRhqi9-KFfS9bvnDhk8sd4zj7x091w",
+                "tableFirstRow": "A1:Z1",
+                "includesHeaders": true,
+                "valueRenderOption": "FORMATTED_VALUE",
+                "dateTimeRenderOption": "FORMATTED_STRING"
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 150,
+                    "name": " Detect New Content Request"
+                },
+                "restore": {
+                    "parameters": {
+                        "from": {
+                            "label": "My Drive"
+                        },
+                        "mode": {
+                            "label": "Search by path"
+                        },
+                        "sheetId": {
+                            "label": "AI Social Media Content System"
+                        },
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            },
+                            "label": "My Google connection (bekanem748@gmail.com)"
+                        },
+                        "spreadsheetId": {
+                            "path": [
+                                "AI Social Media Content System"
+                            ]
+                        },
+                        "includesHeaders": {
+                            "label": "Yes"
+                        },
+                        "valueRenderOption": {
+                            "mode": "chose",
+                            "label": "Formatted value"
+                        },
+                        "dateTimeRenderOption": {
+                            "mode": "chose",
+                            "label": "Formatted string"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    },
+                    {
+                        "name": "mode",
+                        "type": "select",
+                        "label": "Search Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "includesHeaders",
+                        "type": "select",
+                        "label": "Table contains headers",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                true,
+                                false
+                            ]
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "type": "uinteger",
+                        "label": "Limit",
+                        "required": true
+                    },
+                    {
+                        "name": "valueRenderOption",
+                        "type": "select",
+                        "label": "Value render option",
+                        "validate": {
+                            "enum": [
+                                "FORMATTED_VALUE",
+                                "UNFORMATTED_VALUE",
+                                "FORMULA"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "dateTimeRenderOption",
+                        "type": "select",
+                        "label": "Date and time render option",
+                        "validate": {
+                            "enum": [
+                                "SERIAL_NUMBER",
+                                "FORMATTED_STRING"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "file",
+                        "label": "Spreadsheet ID",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "tableFirstRow",
+                        "type": "text",
+                        "label": "Row with headers",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "__ROW_NUMBER__",
+                        "type": "number",
+                        "label": "Row number"
+                    },
+                    {
+                        "name": "__SPREADSHEET_ID__",
+                        "type": "text",
+                        "label": "Spreadsheet ID"
+                    },
+                    {
+                        "name": "__SHEET__",
+                        "type": "text",
+                        "label": "Sheet"
+                    },
+                    {
+                        "name": "0",
+                        "type": "text",
+                        "label": "Timestamp (A)"
+                    },
+                    {
+                        "name": "1",
+                        "type": "text",
+                        "label": "Email Address (B)"
+                    },
+                    {
+                        "name": "2",
+                        "type": "text",
+                        "label": "Requester Name (C)"
+                    },
+                    {
+                        "name": "3",
+                        "type": "text",
+                        "label": "Brand/Business Name (D)"
+                    },
+                    {
+                        "name": "4",
+                        "type": "text",
+                        "label": "Content Topic (E)"
+                    },
+                    {
+                        "name": "5",
+                        "type": "text",
+                        "label": "Platform (F)"
+                    },
+                    {
+                        "name": "6",
+                        "type": "text",
+                        "label": "Content Type (G)"
+                    },
+                    {
+                        "name": "7",
+                        "type": "text",
+                        "label": "Content Goal (H)"
+                    },
+                    {
+                        "name": "8",
+                        "type": "text",
+                        "label": "Tone of Voice (I)"
+                    },
+                    {
+                        "name": "9",
+                        "type": "text",
+                        "label": "Offer/CTA (J)"
+                    },
+                    {
+                        "name": "10",
+                        "type": "text",
+                        "label": "Scheduled Date (K)"
+                    },
+                    {
+                        "name": "11",
+                        "type": "text",
+                        "label": "Scheduled Time (L)"
+                    },
+                    {
+                        "name": "12",
+                        "type": "text",
+                        "label": "Extra notes (M)"
+                    },
+                    {
+                        "name": "13",
+                        "type": "text",
+                        "label": "Target Audience (N)"
+                    },
+                    {
+                        "name": "14",
+                        "type": "text",
+                        "label": "Processing Staus  (O)"
+                    },
+                    {
+                        "name": "15",
+                        "type": "text",
+                        "label": "Generated Post ID  (P)"
+                    },
+                    {
+                        "name": "16",
+                        "type": "text",
+                        "label": "(Q)"
+                    },
+                    {
+                        "name": "17",
+                        "type": "text",
+                        "label": "(R)"
+                    },
+                    {
+                        "name": "18",
+                        "type": "text",
+                        "label": "(S)"
+                    },
+                    {
+                        "name": "19",
+                        "type": "text",
+                        "label": "(T)"
+                    },
+                    {
+                        "name": "20",
+                        "type": "text",
+                        "label": "(U)"
+                    },
+                    {
+                        "name": "21",
+                        "type": "text",
+                        "label": "(V)"
+                    },
+                    {
+                        "name": "22",
+                        "type": "text",
+                        "label": "(W)"
+                    },
+                    {
+                        "name": "23",
+                        "type": "text",
+                        "label": "(X)"
+                    },
+                    {
+                        "name": "24",
+                        "type": "text",
+                        "label": "(Y)"
+                    },
+                    {
+                        "name": "25",
+                        "type": "text",
+                        "label": "(Z)"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "ai-tools:Ask",
+            "version": 2,
+            "parameters": {
+                "model": "medium",
+                "makeConnectionId": 9085276
+            },
+            "filter": {
+                "name": "Only Unprocessed Requests",
+                "conditions": [
+                    [
+                        {
+                            "a": "{{2.`14`}}",
+                            "b": "",
+                            "o": "text:equal"
+                        }
+                    ]
+                ]
+            },
+            "mapper": {
+                "input": "You are an expert social media strategist, copywriter, and content\r\nmarketer. Create high-quality, platform-specific social media content\r\nusing the information below.\r\nBrand Name: {{2.`3`}}\r\nContent Topic: {{2.`4`}}\r\nTarget Audience: {{2.`13`}}\r\nPlatform: {{2.`5`}}\r\nContent Type: {{2.`6`}}\r\nContent Goal: {{2.`7`}}\r\nTone of Voice: {{2.`8`}}\r\nOffer or Requested CTA: {{2.`9`}}\r\nScheduled Date: {{2.`10`}}\r\nExtra Notes: {{2.`12`}}\r\nRequirements:\r\n1. Create one strong and attention-grabbing hook.\r\n2. Create a polished caption suitable for the selected platform.\r\n3. Keep the caption clear, useful, and audience-specific.\r\n4. Align the content with the selected marketing goal.\r\n5. Maintain the requested tone of voice.\r\n6. Provide between 8 and 12 relevant hashtags.\r\n7. Create one clear call to action.\r\n8. If the content type is Carousel, create a 5-to-7-slide carousel outline.\r\n9. If the content type is not Carousel, return an empty carousel_outline array.\r\n10. Create a detailed visual direction for a designer or AI image generator.\r\n11. Provide brief platform-specific recommendations.\r\n12. Do not invent prices, dates, locations, website addresses, statistics,\r\n testimonials, or guarantees that were not provided.\r\n13. Return only valid JSON.\r\n14. Do not include Markdown code fences.\r\n15. Do not write an introduction before the JSON.\r\n16. Do not write an explanation after the JSON.\r\n17. The first character of the response must be { and the final\r\n character must be }.\r\nReturn exactly this structure:\r\n{\r\n \"hook\": \"\",\r\n \"caption\": \"\",\r\n \"hashtags\": [],\r\n \"cta\": \"\",\r\n \"carousel_outline\": [],\r\n \"image_creative_prompt\": \"\",\r\n \"platform_notes\": \"\"\r\n}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 404,
+                    "y": 135,
+                    "name": "Generate Social Media Content with AI"
+                },
+                "restore": {
+                    "parameters": {
+                        "model": {
+                            "mode": "chose",
+                            "label": "MediumModel: gpt-5-nano. Reasoning: low. A balanced, quick choice for clearly defined tasks needing reliable answers rather than deep analysis",
+                            "nested": []
+                        },
+                        "makeConnectionId": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "ai-provider"
+                            },
+                            "label": "Make AI Content Generator"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "makeConnectionId",
+                        "type": "account:ai-provider,openai-gpt-3,anthropic-claude,gemini-ai-q9zyjp,ai-agent-foundry-openai,ai-agent-foundry-non-openai,mistral-ai,cohere,groq,ai-agent-xai,amazon-bedrock,ai-agent-openai-compatible",
+                        "label": "Connection",
+                        "required": true
+                    },
+                    {
+                        "name": "model",
+                        "type": "select",
+                        "label": "Model",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "input",
+                        "type": "text",
+                        "label": "Text",
+                        "required": true
+                    }
+                ]
+            },
+            "onerror": [
+                {
+                    "id": 14,
+                    "module": "google-sheets:updateCell",
+                    "version": 2,
+                    "parameters": {
+                        "__IMTCONN__": 9084955
+                    },
+                    "mapper": {
+                        "cell": "O{{2.`__ROW_NUMBER__`}}",
+                        "from": "drive",
+                        "value": "Failed",
+                        "select": "list",
+                        "sheetId": "AI Social Media Content System",
+                        "spreadsheetId": "/1ovm_58SRysqqoZRhqi9-KFfS9bvnDhk8sd4zj7x091w",
+                        "valueInputOption": "USER_ENTERED"
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 600,
+                            "y": 300,
+                            "name": "Mark AI Generation as Failed"
+                        },
+                        "restore": {
+                            "expect": {
+                                "from": {
+                                    "label": "My Drive"
+                                },
+                                "select": {
+                                    "label": "Search by path"
+                                },
+                                "sheetId": {
+                                    "label": "AI Social Media Content System"
+                                },
+                                "spreadsheetId": {
+                                    "path": [
+                                        "AI Social Media Content System"
+                                    ]
+                                },
+                                "valueInputOption": {
+                                    "mode": "chose",
+                                    "label": "User entered"
+                                }
+                            },
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "data": {
+                                        "scoped": "true",
+                                        "connection": "google"
+                                    },
+                                    "label": "My Google connection (bekanem748@gmail.com)"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:google",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "select",
+                                "type": "select",
+                                "label": "Search Method",
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "list",
+                                        "fromAll",
+                                        "map"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "cell",
+                                "type": "text",
+                                "label": "Cell",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            },
+                            {
+                                "name": "valueInputOption",
+                                "type": "select",
+                                "label": "Value input option",
+                                "validate": {
+                                    "enum": [
+                                        "USER_ENTERED",
+                                        "RAW"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "from",
+                                "type": "select",
+                                "label": "Drive",
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "drive",
+                                        "share",
+                                        "team"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "spreadsheetId",
+                                "type": "file",
+                                "label": "Spreadsheet Name",
+                                "required": true
+                            },
+                            {
+                                "name": "sheetId",
+                                "type": "select",
+                                "label": "Sheet Name",
+                                "required": true
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": 16,
+                    "module": "google-sheets:updateCell",
+                    "version": 2,
+                    "parameters": {
+                        "__IMTCONN__": 9084955
+                    },
+                    "mapper": {
+                        "cell": "Q{{2.`__ROW_NUMBER__`}}",
+                        "from": "drive",
+                        "value": "{{3.error.message}}",
+                        "select": "list",
+                        "sheetId": "AI Social Media Content System",
+                        "spreadsheetId": "/1ovm_58SRysqqoZRhqi9-KFfS9bvnDhk8sd4zj7x091w",
+                        "valueInputOption": "USER_ENTERED"
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 900,
+                            "y": 300,
+                            "name": " Save AI Generation Error"
+                        },
+                        "restore": {
+                            "expect": {
+                                "from": {
+                                    "label": "My Drive"
+                                },
+                                "select": {
+                                    "label": "Search by path"
+                                },
+                                "sheetId": {
+                                    "label": "AI Social Media Content System"
+                                },
+                                "spreadsheetId": {
+                                    "path": [
+                                        "AI Social Media Content System"
+                                    ]
+                                },
+                                "valueInputOption": {
+                                    "mode": "chose",
+                                    "label": "User entered"
+                                }
+                            },
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "data": {
+                                        "scoped": "true",
+                                        "connection": "google"
+                                    },
+                                    "label": "My Google connection (bekanem748@gmail.com)"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:google",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "select",
+                                "type": "select",
+                                "label": "Search Method",
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "list",
+                                        "fromAll",
+                                        "map"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "cell",
+                                "type": "text",
+                                "label": "Cell",
+                                "required": true
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            },
+                            {
+                                "name": "valueInputOption",
+                                "type": "select",
+                                "label": "Value input option",
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "USER_ENTERED",
+                                        "RAW"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "from",
+                                "type": "select",
+                                "label": "Drive",
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "drive",
+                                        "share",
+                                        "team"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "spreadsheetId",
+                                "type": "file",
+                                "label": "Spreadsheet Name",
+                                "required": true
+                            },
+                            {
+                                "name": "sheetId",
+                                "type": "select",
+                                "label": "Sheet Name",
+                                "required": true
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": 15,
+                    "module": "google-email:sendAnEmail",
+                    "version": 4,
+                    "parameters": {
+                        "__IMTCONN__": 9090703
+                    },
+                    "mapper": {
+                        "to": [
+                            "blessingetiene@gmail.com"
+                        ],
+                        "content": "<h2>AI Content Generation Failed</h2>\r\n\r\n<p>The automation could not generate social media content for a submitted request.</p>\r\n\r\n<p><strong>Brand:</strong>{{2.`3`}} </p>\r\n<p><strong>Content Topic:</strong>{{2.`4`}} </p>\r\n<p><strong>Source Row:</strong>{{2.`__ROW_NUMBER__`}} </p>\r\n\r\n<p>Please open Scenario 1 in Make and inspect the failed execution.</p>",
+                        "subject": "AI Content Generation Failed",
+                        "bodyType": "rawHtml"
+                    },
+                    "metadata": {
+                        "designer": {
+                            "x": 1200,
+                            "y": 300,
+                            "name": "Notify Admin of AI Generation Failure"
+                        },
+                        "restore": {
+                            "expect": {
+                                "cc": {
+                                    "mode": "chose"
+                                },
+                                "to": {
+                                    "mode": "chose",
+                                    "items": [
+                                        null
+                                    ]
+                                },
+                                "bcc": {
+                                    "mode": "chose"
+                                },
+                                "from": {
+                                    "mode": "chose",
+                                    "label": "Empty"
+                                },
+                                "bodyType": {
+                                    "label": "Raw HTML"
+                                },
+                                "attachments": {
+                                    "mode": "chose"
+                                },
+                                "emailHeaders": {
+                                    "mode": "chose"
+                                }
+                            },
+                            "parameters": {
+                                "__IMTCONN__": {
+                                    "data": {
+                                        "scoped": "true",
+                                        "connection": "google-email"
+                                    },
+                                    "label": "My Gmail connection (bekanem748@gmail.com)"
+                                }
+                            }
+                        },
+                        "parameters": [
+                            {
+                                "name": "__IMTCONN__",
+                                "type": "account:google-email",
+                                "label": "Connection",
+                                "required": true
+                            }
+                        ],
+                        "expect": [
+                            {
+                                "name": "to",
+                                "spec": {
+                                    "name": "value",
+                                    "type": "email",
+                                    "label": "Recipient email address",
+                                    "required": true,
+                                    "validate": true
+                                },
+                                "type": "array",
+                                "label": "To",
+                                "required": true
+                            },
+                            {
+                                "name": "subject",
+                                "type": "text",
+                                "label": "Subject"
+                            },
+                            {
+                                "name": "bodyType",
+                                "type": "select",
+                                "label": "Body type",
+                                "required": true,
+                                "validate": {
+                                    "enum": [
+                                        "rawHtml",
+                                        "collection"
+                                    ]
+                                }
+                            },
+                            {
+                                "name": "attachments",
+                                "spec": {
+                                    "name": "value",
+                                    "spec": [
+                                        {
+                                            "name": "filename",
+                                            "type": "filename",
+                                            "label": "File name",
+                                            "required": true,
+                                            "semantic": "file:name"
+                                        },
+                                        {
+                                            "name": "data",
+                                            "type": "buffer",
+                                            "label": "Data",
+                                            "required": true,
+                                            "semantic": "file:data"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Attachment"
+                                },
+                                "type": "array",
+                                "label": "Attachments"
+                            },
+                            {
+                                "name": "from",
+                                "type": "select",
+                                "label": "From"
+                            },
+                            {
+                                "name": "cc",
+                                "spec": {
+                                    "name": "value",
+                                    "type": "email",
+                                    "label": "Recipient email address"
+                                },
+                                "type": "array",
+                                "label": "CC recipients"
+                            },
+                            {
+                                "name": "bcc",
+                                "spec": {
+                                    "name": "value",
+                                    "type": "email",
+                                    "label": "Recipient email address"
+                                },
+                                "type": "array",
+                                "label": "BCC recipients"
+                            },
+                            {
+                                "name": "emailHeaders",
+                                "spec": {
+                                    "name": "value",
+                                    "spec": [
+                                        {
+                                            "name": "key",
+                                            "type": "text",
+                                            "label": "Key",
+                                            "required": true
+                                        },
+                                        {
+                                            "name": "value",
+                                            "type": "text",
+                                            "label": "Value"
+                                        }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Email header"
+                                },
+                                "type": "array",
+                                "label": "Additional email headers"
+                            },
+                            {
+                                "name": "content",
+                                "type": "text",
+                                "label": "Content"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "module": "util:SetVariable2",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "name": "clean_json",
+                "scope": "roundtrip",
+                "value": "trim(replace(replace({{3.answer}}; \"`"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 0,
+                    "name": "Clean AI JSON Response"
+                },
+                "restore": {
+                    "expect": {
+                        "scope": {
+                            "label": "One cycle"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Variable name",
+                        "required": true
+                    },
+                    {
+                        "name": "scope",
+                        "type": "select",
+                        "label": "Variable lifetime",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "roundtrip",
+                                "execution"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "type": "any",
+                        "label": "Variable value"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "clean_json",
+                        "type": "any",
+                        "label": "clean_json"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "module": "json:ParseJSON",
+            "version": 1,
+            "parameters": {
+                "type": 495646
+            },
+            "mapper": {
+                "json": "{{3.answer}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 0,
+                    "name": "Split AI Output into Content Fields"
+                },
+                "restore": {
+                    "parameters": {
+                        "type": {
+                            "label": " Social Media Content Output"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "type",
+                        "type": "udt",
+                        "label": "Data structure"
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "json",
+                        "type": "text",
+                        "label": "JSON string",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "help": "",
+                        "name": "hook",
+                        "type": "text",
+                        "label": "Hook",
+                        "default": null,
+                        "required": false,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "caption",
+                        "type": "text",
+                        "label": "Caption",
+                        "default": null,
+                        "required": false,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "hashtags",
+                        "spec": {
+                            "type": "text",
+                            "default": null,
+                            "required": false,
+                            "multiline": false
+                        },
+                        "type": "array",
+                        "label": "Hashtags",
+                        "required": false
+                    },
+                    {
+                        "help": "",
+                        "name": "cta",
+                        "type": "text",
+                        "label": "Cta",
+                        "default": null,
+                        "required": false,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "carousel_outline",
+                        "spec": {
+                            "type": "text",
+                            "default": null,
+                            "required": false,
+                            "multiline": false
+                        },
+                        "type": "array",
+                        "label": "Carousel outline",
+                        "required": false
+                    },
+                    {
+                        "help": "",
+                        "name": "image_creative_prompt",
+                        "type": "text",
+                        "label": "Image creative prompt",
+                        "default": null,
+                        "required": false,
+                        "multiline": false
+                    },
+                    {
+                        "help": "",
+                        "name": "platform_notes",
+                        "type": "text",
+                        "label": "Platform notes",
+                        "default": null,
+                        "required": false,
+                        "multiline": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": 7,
+            "module": "util:SetVariable2",
+            "version": 1,
+            "parameters": {},
+            "mapper": {
+                "name": "post_id",
+                "scope": "roundtrip",
+                "value": "POST-{{formatDate(now; \"\"\"YYYYMMDD-HHmmss\"\"\"; \"\"\"Africa/Lagos\"\"\")}}{{2.`__ROW_NUMBER__`}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 0,
+                    "name": "Create Unique Post ID"
+                },
+                "restore": {
+                    "expect": {
+                        "scope": {
+                            "label": "One cycle"
+                        }
+                    }
+                },
+                "expect": [
+                    {
+                        "name": "name",
+                        "type": "text",
+                        "label": "Variable name",
+                        "required": true
+                    },
+                    {
+                        "name": "scope",
+                        "type": "select",
+                        "label": "Variable lifetime",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "roundtrip",
+                                "execution"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "value",
+                        "type": "any",
+                        "label": "Variable value"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "post_id",
+                        "type": "any",
+                        "label": "post_id"
+                    }
+                ],
+                "advanced": true
+            }
+        },
+        {
+            "id": 9,
+            "module": "google-sheets:addRow",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 9084955
+            },
+            "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "values": {
+                    "CTA": "{{5.cta}}",
+                    "Tone": "{{2.`8`}}",
+                    "Post ID": "{{7.post_id}}",
+                    "Hashtags": "{{join(5.hashtags; )}}",
+                    "Platform": "{{2.`5`}}",
+                    "Brand Name": "{{2.`3`}}",
+                    "Content Goal": "{{2.`7`}}",
+                    "Content Type": "{{2.`6`}}",
+                    "Date Created": "{{now}}",
+                    "Content Topic": "{{2.`4`}}",
+                    "Plaform Notes": "{{5.platform_notes}}",
+                    "Generated Hook": "{{5.hook}}",
+                    "Publish Status": "Not Published",
+                    "Requester Name": "{{2.`2`}}",
+                    "Scheduled Date": "{{2.`10`}}",
+                    "Approval Status": "Awaiting Approval",
+                    "Scheduled Time ": "{{2.`11`}}",
+                    "Target Audience": "{{2.`13`}}",
+                    "Carousel Outline": "{{join(5.carousel_outline; )}}",
+                    "Generated Caption": "{{5.caption}}",
+                    "Source Row Number": "{{2.`__ROW_NUMBER__`}}",
+                    "Image Creative Prompt": "{{5.image_creative_prompt}}"
+                },
+                "sheetId": "Content Calendar v2",
+                "spreadsheetId": "/1ovm_58SRysqqoZRhqi9-KFfS9bvnDhk8sd4zj7x091w",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "useColumnHeaders": true,
+                "valueInputOption": "USER_ENTERED",
+                "insertUnformatted": false
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1500,
+                    "y": 0,
+                    "name": "Generated Post to Content Calendar"
+                },
+                "restore": {
+                    "expect": {
+                        "from": {
+                            "label": "My Drive"
+                        },
+                        "mode": {
+                            "label": "Search by path"
+                        },
+                        "sheetId": {
+                            "label": "Content Calendar v2"
+                        },
+                        "spreadsheetId": {
+                            "path": [
+                                "AI Social Media Content System"
+                            ]
+                        },
+                        "includesHeaders": {
+                            "label": "Yes"
+                        },
+                        "insertDataOption": {
+                            "mode": "chose",
+                            "label": "Insert rows"
+                        },
+                        "useColumnHeaders": {
+                            "label": "Yes"
+                        },
+                        "valueInputOption": {
+                            "mode": "chose",
+                            "label": "User entered"
+                        },
+                        "insertUnformatted": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            },
+                            "label": "My Google connection (bekanem748@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "mode",
+                        "type": "select",
+                        "label": "Search Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "select",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "insertUnformatted",
+                        "type": "boolean",
+                        "label": "Unformatted",
+                        "required": true
+                    },
+                    {
+                        "name": "valueInputOption",
+                        "type": "select",
+                        "label": "Value input option",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "insertDataOption",
+                        "type": "select",
+                        "label": "Insert data option",
+                        "validate": {
+                            "enum": [
+                                "INSERT_ROWS",
+                                "OVERWRITE"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "file",
+                        "label": "Spreadsheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "includesHeaders",
+                        "type": "select",
+                        "label": "Table contains headers",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                true,
+                                false
+                            ]
+                        }
+                    },
+                    {
+                        "name": "useColumnHeaders",
+                        "type": "select",
+                        "label": "Use column headers as IDs of the columns",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                true,
+                                false
+                            ]
+                        }
+                    },
+                    {
+                        "name": "values",
+                        "spec": [
+                            {
+                                "name": "Post ID",
+                                "type": "text",
+                                "label": "Post ID (A)"
+                            },
+                            {
+                                "name": "Date Created",
+                                "type": "text",
+                                "label": "Date Created (B)"
+                            },
+                            {
+                                "name": "Requester Name",
+                                "type": "text",
+                                "label": "Requester Name (C)"
+                            },
+                            {
+                                "name": "Brand Name",
+                                "type": "text",
+                                "label": "Brand Name (D)"
+                            },
+                            {
+                                "name": "Platform",
+                                "type": "text",
+                                "label": "Platform (E)"
+                            },
+                            {
+                                "name": "Content Type",
+                                "type": "text",
+                                "label": "Content Type (F)"
+                            },
+                            {
+                                "name": "Content Topic",
+                                "type": "text",
+                                "label": "Content Topic (G)"
+                            },
+                            {
+                                "name": "Target Audience",
+                                "type": "text",
+                                "label": "Target Audience (H)"
+                            },
+                            {
+                                "name": "Content Goal",
+                                "type": "text",
+                                "label": "Content Goal (I)"
+                            },
+                            {
+                                "name": "Tone",
+                                "type": "text",
+                                "label": "Tone (J)"
+                            },
+                            {
+                                "name": "Generated Hook",
+                                "type": "text",
+                                "label": "Generated Hook (K)"
+                            },
+                            {
+                                "name": "Generated Caption",
+                                "type": "text",
+                                "label": "Generated Caption (L)"
+                            },
+                            {
+                                "name": "Hashtags",
+                                "type": "text",
+                                "label": "Hashtags (M)"
+                            },
+                            {
+                                "name": "CTA",
+                                "type": "text",
+                                "label": "CTA (N)"
+                            },
+                            {
+                                "name": "Carousel Outline",
+                                "type": "text",
+                                "label": "Carousel Outline (O)"
+                            },
+                            {
+                                "name": "Image Creative Prompt",
+                                "type": "text",
+                                "label": "Image Creative Prompt (P)"
+                            },
+                            {
+                                "name": "Plaform Notes",
+                                "type": "text",
+                                "label": "Plaform Notes (Q)"
+                            },
+                            {
+                                "name": "Approval Status",
+                                "type": "text",
+                                "label": "Approval Status (R)"
+                            },
+                            {
+                                "name": "Reviewer Comment",
+                                "type": "text",
+                                "label": "Reviewer Comment (S)"
+                            },
+                            {
+                                "name": "Scheduled Date",
+                                "type": "text",
+                                "label": "Scheduled Date (T)"
+                            },
+                            {
+                                "name": "Scheduled Time ",
+                                "type": "text",
+                                "label": "Scheduled Time  (U)"
+                            },
+                            {
+                                "name": "Publish Status",
+                                "type": "text",
+                                "label": "Publish Status (V)"
+                            },
+                            {
+                                "name": "Published Data and Time",
+                                "type": "text",
+                                "label": "Published Data and Time (W)"
+                            },
+                            {
+                                "name": "Published Link or Post ID",
+                                "type": "text",
+                                "label": "Published Link or Post ID (X)"
+                            },
+                            {
+                                "name": "Erro Message",
+                                "type": "text",
+                                "label": "Erro Message (Y)"
+                            },
+                            {
+                                "name": "Source Row Number",
+                                "type": "text",
+                                "label": "Source Row Number (Z)"
+                            },
+                            {
+                                "name": "Revision Status",
+                                "type": "text",
+                                "label": "Revision Status (AA)"
+                            },
+                            {
+                                "name": "Last Reviewer Instruction",
+                                "type": "text",
+                                "label": "Last Reviewer Instruction (AB)"
+                            },
+                            {
+                                "name": "last Revision Date and Time",
+                                "type": "text",
+                                "label": "last Revision Date and Time (AC)"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Values in columns",
+                        "metadata": [
+                            [
+                                [
+                                    "Post ID",
+                                    "Date Created",
+                                    "Requester Name",
+                                    "Brand Name",
+                                    "Platform",
+                                    "Content Type",
+                                    "Content Topic",
+                                    "Target Audience",
+                                    "Content Goal",
+                                    "Tone",
+                                    "Generated Hook",
+                                    "Generated Caption",
+                                    "Hashtags",
+                                    "CTA",
+                                    "Carousel Outline",
+                                    "Image Creative Prompt",
+                                    "Plaform Notes",
+                                    "Approval Status",
+                                    "Reviewer Comment",
+                                    "Scheduled Date",
+                                    "Scheduled Time ",
+                                    "Publish Status",
+                                    "Published Data and Time",
+                                    "Published Link or Post ID",
+                                    "Erro Message",
+                                    "Source Row Number",
+                                    "Revision Status",
+                                    "Last Reviewer Instruction",
+                                    "last Revision Date and Time"
+                                ]
+                            ]
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": 11,
+            "module": "google-sheets:updateCell",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 9084955
+            },
+            "mapper": {
+                "cell": "O{{2.`__ROW_NUMBER__`}}",
+                "from": "drive",
+                "value": "Processed",
+                "select": "list",
+                "sheetId": "AI Social Media Content System",
+                "spreadsheetId": "/1ovm_58SRysqqoZRhqi9-KFfS9bvnDhk8sd4zj7x091w",
+                "valueInputOption": "USER_ENTERED"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 1800,
+                    "y": 0,
+                    "name": "Processing Status: Mark Original Request Processed"
+                },
+                "restore": {
+                    "expect": {
+                        "from": {
+                            "label": "My Drive"
+                        },
+                        "select": {
+                            "label": "Search by path"
+                        },
+                        "sheetId": {
+                            "label": "AI Social Media Content System"
+                        },
+                        "spreadsheetId": {
+                            "path": [
+                                "AI Social Media Content System"
+                            ]
+                        },
+                        "valueInputOption": {
+                            "mode": "chose",
+                            "label": "User entered"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            },
+                            "label": "My Google connection (bekanem748@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Search Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "list",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "cell",
+                        "type": "text",
+                        "label": "Cell",
+                        "required": true
+                    },
+                    {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                    },
+                    {
+                        "name": "valueInputOption",
+                        "type": "select",
+                        "label": "Value input option",
+                        "validate": {
+                            "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "file",
+                        "label": "Spreadsheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 12,
+            "module": "google-sheets:updateCell",
+            "version": 2,
+            "parameters": {
+                "__IMTCONN__": 9084955
+            },
+            "mapper": {
+                "cell": "P{{2.`__ROW_NUMBER__`}}",
+                "from": "drive",
+                "value": "{{7.post_id}}",
+                "select": "list",
+                "sheetId": "AI Social Media Content System",
+                "spreadsheetId": "/1ovm_58SRysqqoZRhqi9-KFfS9bvnDhk8sd4zj7x091w",
+                "valueInputOption": "USER_ENTERED"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2100,
+                    "y": 0,
+                    "name": "Save Post ID to Original Request"
+                },
+                "restore": {
+                    "expect": {
+                        "from": {
+                            "label": "My Drive"
+                        },
+                        "select": {
+                            "label": "Search by path"
+                        },
+                        "sheetId": {
+                            "label": "AI Social Media Content System"
+                        },
+                        "spreadsheetId": {
+                            "path": [
+                                "AI Social Media Content System"
+                            ]
+                        },
+                        "valueInputOption": {
+                            "mode": "chose",
+                            "label": "User entered"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google"
+                            },
+                            "label": "My Google connection (bekanem748@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "select",
+                        "type": "select",
+                        "label": "Search Method",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "list",
+                                "fromAll",
+                                "map"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "cell",
+                        "type": "text",
+                        "label": "Cell",
+                        "required": true
+                    },
+                    {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                    },
+                    {
+                        "name": "valueInputOption",
+                        "type": "select",
+                        "label": "Value input option",
+                        "validate": {
+                            "enum": [
+                                "USER_ENTERED",
+                                "RAW"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "Drive",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "drive",
+                                "share",
+                                "team"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "spreadsheetId",
+                        "type": "file",
+                        "label": "Spreadsheet Name",
+                        "required": true
+                    },
+                    {
+                        "name": "sheetId",
+                        "type": "select",
+                        "label": "Sheet Name",
+                        "required": true
+                    }
+                ]
+            }
+        },
+        {
+            "id": 13,
+            "module": "google-email:sendAnEmail",
+            "version": 4,
+            "parameters": {
+                "__IMTCONN__": 9090703
+            },
+            "mapper": {
+                "to": [
+                    "blessingetiene@gmail.com"
+                ],
+                "content": "<h2>New Social Media Content Ready for Review</h2>\r\n<p>A new AI-generated post has been added to the Content Calendar.</p>\r\n<p><strong>Post ID:</strong> {{7.post_id}}</p>\r\n<p><strong>Brand:</strong> {{2.`3`}}</p>\r\n<p><strong>Platform:</strong> {{2.`5`}}</p>\r\n<p><strong>Topic:</strong> {{2.`4`}}</p>\r\n<p><strong>Scheduled Date:</strong> {{2.`10`}}</p>\r\n<p><strong>Scheduled Time:</strong> {{2.`11`}}</p>\r\n<hr>\r\n<p><strong>Hook</strong></p><p>{{5.hook}}</p>\r\n<p><strong>Caption</strong></p><p>{{5.caption}}</p>\r\n<p><strong>Hashtags</strong></p><p>{{5.hashtags}}</p>\r\n<p><strong>CTA</strong></p><p>{{5.cta}}</p>\r\n<hr>\n<p>Please open the Content Calendar to review the post:</p> <p> <a href=https://docs.google.com/spreadsheets/d/1ovm_58SRysqqoZRhqi9-KFfS9bvnDhk8sd4zj7x091w/edit?usp=sharingstyle=\"display:inline-block; padding:12px 20px; background:#2563eb; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:bold;\"> Open Content Calendar </a> </p> \r\n",
+                "subject": "Content Approval Required: {{2.`3`}} — {{2.`4`}}",
+                "bodyType": "rawHtml"
+            },
+            "metadata": {
+                "designer": {
+                    "x": 2400,
+                    "y": 0,
+                    "name": "Notify Reviewer That Content Is Ready"
+                },
+                "restore": {
+                    "expect": {
+                        "cc": {
+                            "mode": "chose"
+                        },
+                        "to": {
+                            "mode": "chose",
+                            "items": [
+                                null
+                            ]
+                        },
+                        "bcc": {
+                            "mode": "chose"
+                        },
+                        "from": {
+                            "mode": "chose"
+                        },
+                        "bodyType": {
+                            "label": "Raw HTML"
+                        },
+                        "attachments": {
+                            "mode": "chose"
+                        },
+                        "emailHeaders": {
+                            "mode": "chose"
+                        }
+                    },
+                    "parameters": {
+                        "__IMTCONN__": {
+                            "data": {
+                                "scoped": "true",
+                                "connection": "google-email"
+                            },
+                            "label": "My Gmail connection (bekanem748@gmail.com)"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTCONN__",
+                        "type": "account:google-email",
+                        "label": "Connection",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "to",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address",
+                            "required": true,
+                            "validate": true
+                        },
+                        "type": "array",
+                        "label": "To",
+                        "required": true
+                    },
+                    {
+                        "name": "subject",
+                        "type": "text",
+                        "label": "Subject"
+                    },
+                    {
+                        "name": "bodyType",
+                        "type": "select",
+                        "label": "Body type",
+                        "required": true,
+                        "validate": {
+                            "enum": [
+                                "rawHtml",
+                                "collection"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "attachments",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "filename",
+                                    "type": "filename",
+                                    "label": "File name",
+                                    "required": true,
+                                    "semantic": "file:name"
+                                },
+                                {
+                                    "name": "data",
+                                    "type": "buffer",
+                                    "label": "Data",
+                                    "required": true,
+                                    "semantic": "file:data"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Attachment"
+                        },
+                        "type": "array",
+                        "label": "Attachments"
+                    },
+                    {
+                        "name": "from",
+                        "type": "select",
+                        "label": "From"
+                    },
+                    {
+                        "name": "cc",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address"
+                        },
+                        "type": "array",
+                        "label": "CC recipients"
+                    },
+                    {
+                        "name": "bcc",
+                        "spec": {
+                            "name": "value",
+                            "type": "email",
+                            "label": "Recipient email address"
+                        },
+                        "type": "array",
+                        "label": "BCC recipients"
+                    },
+                    {
+                        "name": "emailHeaders",
+                        "spec": {
+                            "name": "value",
+                            "spec": [
+                                {
+                                    "name": "key",
+                                    "type": "text",
+                                    "label": "Key",
+                                    "required": true
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                }
+                            ],
+                            "type": "collection",
+                            "label": "Email header"
+                        },
+                        "type": "array",
+                        "label": "Additional email headers"
+                    },
+                    {
+                        "name": "content",
+                        "type": "text",
+                        "label": "Content"
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
